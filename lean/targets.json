@@ -24,6 +24,30 @@
           "value": "该题考察完全图的邻接矩阵能否分解成两个图的邻接矩阵，且这两个图各自的自同构群在顶点集上都有多个轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "Nontransitivity excludes n = 0 and n = 1. For n at least 2, J−I has a nonzero entry in every row and column, so the first and second factors have no isolated vertex by symmetry.",
+        "correspondence": {
+          "conclusion": "There exists a common order and a pair of simple graphs whose integer adjacency matrices multiply to the complete-graph adjacency matrix and which each fail vertex transitivity.",
+          "correspondence": "The Lean target selects a natural number and two SimpleGraphs on Fin n, equips them with decidable adjacency, and conjoins the product equality with two negated automorphism conditions.",
+          "definitions": "Section 1 supplies a common finite labelled carrier and ordinary adjacency-matrix multiplication. In this context transitivity is vertex transitivity under graph automorphisms.",
+          "hypotheses": "The factors are finite undirected simple graphs of the same order. Section 2 assumes no isolated vertices, which follows for any witness from the equality and the nontransitivity requirements.",
+          "reviewer": "site-review--cW1Y-bhVHJ8glRJNeWmAOdcqy4I_jhIv3ZheKFPHbU",
+          "scope": "The existential order follows from the request to find a pair. The preceding order criterion and examples of transitive factors provide context. Item 1 separately asks for a windmill classification.",
+          "source_statement": "The entire request appears in arXiv:2512.24864v1, section 5 item 2, paragraph S5.I1.i2.p1.1. It asks to find two non-transitive graphs whose adjacency matrices multiply to J−I."
+        },
+        "dependencies": "The target imports Mathlib adjacency matrices and uses graph isomorphisms. The later TrureTuring declaration is a proof reference for the entire proposition.",
+        "domains": "For any finite common vertex set of size n, a common labelling gives Fin n. Adjacency matrices have integer entries and both indices range over Fin n.",
+        "evidence": {
+          "audit_sha256": "2f58d9b030c98a35511c92f8d777ad6b06a809b3b3bda5c67a4fc5db304a77ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8d41935baf950405bb27e7a0fe9993af2c474405d0e9cb941674407293e66b7"
+        },
+        "nonvacuity": "The pinned TrureTuring result gives two actual factors on Fin 17 with the required matrix equality and both nontransitivity conjuncts.",
+        "preparer": "site-publication-c9dc2eb7c323d096df2d3ebd070dbbb501e31fb0",
+        "reviewer": "site-review--cW1Y-bhVHJ8glRJNeWmAOdcqy4I_jhIv3ZheKFPHbU",
+        "source_sha256": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685",
+        "target_digest": "d1f11546d4418fd4af3c2b126810fa1c9d19735f3dfcefc063ebceaa6a638a62"
+      },
       "source": {
         "authors": [
           "Saieed Akbari",
@@ -36,7 +60,7 @@
         "revision": "c9dc2eb7c323d096df2d3ebd070dbbb501e31fb0",
         "sha256": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1f11546d4418fd4af3c2b126810fa1c9d19735f3dfcefc063ebceaa6a638a62"
     }
   }
