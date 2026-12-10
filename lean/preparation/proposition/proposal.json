@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Find two simple undirected graphs $H$ and $K$ on the same finite vertex set",
+      "id": "finite-graph-pair",
+      "lean_fragment": "∃ n : ℕ, ∃ H K : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose adjacency matrices $B=A(H)$ and $C=A(K)$ satisfy $BC=J-I$.",
+      "id": "adjacency-product",
+      "lean_fragment": "∃ (dH : DecidableRel H.Adj) (dK : DecidableRel K.Adj),\n      letI : DecidableRel H.Adj := dH\n      letI : DecidableRel K.Adj := dK\n      H.adjMatrix ℤ * K.adjMatrix ℤ = (Matrix.of 1 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex set of size $n$, $J$ is the $n\\times n$ all-ones matrix and $I$ is the identity matrix. Use a common vertex order and ordinary matrix multiplication over the integers.",
+      "id": "matrix-conventions",
+      "lean_fragment": "H.adjMatrix ℤ * K.adjMatrix ℤ = (Matrix.of 1 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each non-vertex-transitive",
+      "id": "two-nontransitive-factors",
+      "lean_fragment": "(¬ ∀ i j, ∃ e : H ≃g H, e i = j) ∧\n      (¬ ∀ i j, ∃ e : K ≃g K, e i = j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9dc2eb7c323d096df2d3ebd070dbbb501e31fb0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the full existence question with a common finite vertex set, an integer matrix product and two separate failures of vertex transitivity.",
+      "credit": "Saieed Akbari, Mohamad Parsa Elahimanesh and Bobby Miraftab ask the question in section 5 item 2 of arXiv:2512.24864v1. The pinned TrureTuring result supplies the order-17 witnesses.",
+      "motivation": "The two complete-graph factorizations cited in the original question use vertex-transitive factors. The question asks whether a complete graph admits an adjacency-matrix factorization with more than one vertex-automorphism orbit in each factor.",
+      "statement": "Find two simple undirected graphs $H$ and $K$ on the same finite vertex set, each non-vertex-transitive, whose adjacency matrices $B=A(H)$ and $C=A(K)$ satisfy $BC=J-I$.",
+      "title": "Non-vertex-transitive adjacency factors of a complete graph"
+    },
+    "zh": {
+      "contribution": "Lean 用同一有限顶点集、整数邻接矩阵的普通乘积和两个独立的非顶点传递条件，表达原文的完整存在性问题。",
+      "credit": "Saieed Akbari、Mohamad Parsa Elahimanesh 和 Bobby Miraftab 在 arXiv:2512.24864v1 第 5 节第 2 项提出问题。固定的 TrureTuring 声明给出 17 个顶点上的一对因子。",
+      "motivation": "原文提到的完全图分解使用顶点传递的因子。本题追问能否让两个因子各自都拥有多个顶点自同构轨道。",
+      "statement": "在同一个有限顶点集上寻找两个无向简单图 $H$ 和 $K$，使它们各自均非顶点传递，且其邻接矩阵 $B=A(H)$ 和 $C=A(K)$ 满足 $BC=J-I$。",
+      "title": "完全图的两个非顶点传递邻接矩阵因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190938-B256-NontransitiveAdjacencyFactors",
+  "review_scope": {
+    "boundary_cases": "Nontransitivity excludes n = 0 and n = 1. For n at least 2, J−I has a nonzero entry in every row and column, so the first and second factors have no isolated vertex by symmetry.",
+    "correspondence": {
+      "conclusion": "There exists a common order and a pair of simple graphs whose integer adjacency matrices multiply to the complete-graph adjacency matrix and which each fail vertex transitivity.",
+      "correspondence": "The Lean target selects a natural number and two SimpleGraphs on Fin n, equips them with decidable adjacency, and conjoins the product equality with two negated automorphism conditions.",
+      "definitions": "Section 1 supplies a common finite labelled carrier and ordinary adjacency-matrix multiplication. In this context transitivity is vertex transitivity under graph automorphisms.",
+      "hypotheses": "The factors are finite undirected simple graphs of the same order. Section 2 assumes no isolated vertices, which follows for any witness from the equality and the nontransitivity requirements.",
+      "reviewer": "site-review--cW1Y-bhVHJ8glRJNeWmAOdcqy4I_jhIv3ZheKFPHbU",
+      "scope": "The existential order follows from the request to find a pair. The preceding order criterion and examples of transitive factors provide context. Item 1 separately asks for a windmill classification.",
+      "source_statement": "The entire request appears in arXiv:2512.24864v1, section 5 item 2, paragraph S5.I1.i2.p1.1. It asks to find two non-transitive graphs whose adjacency matrices multiply to J−I."
+    },
+    "dependencies": "The target imports Mathlib adjacency matrices and uses graph isomorphisms. The later TrureTuring declaration is a proof reference for the entire proposition.",
+    "domains": "For any finite common vertex set of size n, a common labelling gives Fin n. Adjacency matrices have integer entries and both indices range over Fin n.",
+    "nonvacuity": "The pinned TrureTuring result gives two actual factors on Fin 17 with the required matrix equality and both nontransitivity conjuncts.",
+    "preparer": "site-publication-c9dc2eb7c323d096df2d3ebd070dbbb501e31fb0",
+    "reviewer": "site-review--cW1Y-bhVHJ8glRJNeWmAOdcqy4I_jhIv3ZheKFPHbU",
+    "source_sha256": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685",
+    "target_digest": "d1f11546d4418fd4af3c2b126810fa1c9d19735f3dfcefc063ebceaa6a638a62"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Saieed Akbari",
+      "Mohamad Parsa Elahimanesh",
+      "Bobby Miraftab"
+    ],
+    "locator": "§5, Further research, item 2 (HTML anchor S5.I1.i2). “We ask the following: find two non-transitive graphs $H$ and $K$ with adjacency matrices $B$ and $C$ respectively such that $BC=J-I$”",
+    "path": "README.md",
+    "prior_credit": "The pinned TrureTuring theorem D5.S3.Combinatorics.Graph.AdjacencyProduct.NontransitiveFactors.result supplies two four-regular factors on 17 vertices and verifies the product and the two failures of vertex transitivity. The fixed dossier links the question record #34958 and the witness record #34961.",
+    "revision": "c9dc2eb7c323d096df2d3ebd070dbbb501e31fb0",
+    "sha256": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685"
+  },
+  "source_digest": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685",
+  "sources": {
+    "README.md": {
+      "sha256": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.AdjMatrix\n\nopen SimpleGraph Matrix\n\n/-- Akbari, Elahimanesh and Miraftab, arXiv:2512.24864v1, §5, item 2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, ∃ H K : SimpleGraph (Fin n),\n    ∃ (dH : DecidableRel H.Adj) (dK : DecidableRel K.Adj),\n      letI : DecidableRel H.Adj := dH\n      letI : DecidableRel K.Adj := dK\n      H.adjMatrix ℤ * K.adjMatrix ℤ = (Matrix.of 1 - 1) ∧\n      (¬ ∀ i j, ∃ e : H ≃g H, e i = j) ∧\n      (¬ ∀ i j, ∃ e : K ≃g K, e i = j)\n",
+    "state": "preparing",
+    "target_digest": "d1f11546d4418fd4af3c2b126810fa1c9d19735f3dfcefc063ebceaa6a638a62"
+  },
+  "target_id": "proposition"
+}

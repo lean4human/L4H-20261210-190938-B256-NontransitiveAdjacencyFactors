@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order zero or one every graph on the carrier is vertex-transitive, since paired vertices are absent or related by the identity.",
+      "clause": "finite-graph-pair",
+      "conclusion": "The carrier is chosen once for both factors, so the matrices share their index set throughout the product equation.",
+      "definitions": "Each SimpleGraph on Fin n represents an undirected graph with symmetric adjacency and no loops or multiple edges.",
+      "dependencies": "The imported Mathlib SimpleGraph and the finite type Fin n implement the common vertex labels in section 1.",
+      "hypotheses": "Section 1 represents both vertex sets by the same labels. Transport to Fin n preserves adjacency, its matrix and graph automorphisms.",
+      "nonvacuity": "The fixed TrureTuring declaration provides a pair on Fin 17, which supplies a genuine witness for the existential order.",
+      "quantifiers": "The original request to find a pair permits choosing its common order, so n, H and K are all existentially quantified.",
+      "scope_and_credit": "Akbari, Elahimanesh and Miraftab ask for a pair in section 5 item 2. The order-17 pair is credited to the later TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order at least two, a zero row of the first factor or a zero column of the second would contradict the off-diagonal ones. Undirectedness then excludes isolated vertices in each factor.",
+      "clause": "adjacency-product",
+      "conclusion": "The constraint is the equality A(H)A(K) = J − I, with diagonal entries zero and off-diagonal entries one, exactly in the order B C of the source.",
+      "definitions": "The integer adjacency matrices assign one to an edge and zero otherwise. Matrix multiplication counts two-step walks with the H edge first and the K edge second.",
+      "dependencies": "Mathlib supplies the adjacency-matrix and ordinary matrix-product operations. The two local instances connect them to the selected graphs.",
+      "hypotheses": "Decidable adjacency exists for these finite classical graphs and its choice leaves the zero-one matrix entries determined by the adjacency relations.",
+      "nonvacuity": "The fixed upstream result supplies both decidable relations and the exact equality on the 17-vertex carrier.",
+      "quantifiers": "After choosing the two graphs, Lean chooses one decidable adjacency instance per graph and equates the whole matrices on the chosen carrier.",
+      "scope_and_credit": "Section 1 defines the matrix product and section 5 item 2 specializes it to the complete graph. The pinned declaration verifies that specialization with two witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complete adjacency matrix is empty at order zero and zero at order one. The two separate nontransitivity requirements exclude both cases.",
+      "clause": "matrix-conventions",
+      "conclusion": "Subtracting the identity gives precisely the adjacency matrix of the simple complete graph on the shared vertex set.",
+      "definitions": "The pointwise constant function Matrix.of 1 gives the all-ones matrix. The following 1 denotes the multiplicative identity in the same square matrix type.",
+      "dependencies": "The adjacency-matrix result type fixes both indices and the integer entries, which determine the two uses of 1 from their contexts.",
+      "hypotheses": "A common vertex order represents all matrices on Fin n. The integer coefficient type supplies ordinary multiplication and subtraction.",
+      "nonvacuity": "The fixed upstream declaration uses the same coefficient type, multiplication and right-hand matrix at the admissible order 17.",
+      "quantifiers": "The dimension n is shared by A(H), A(K), J and I. The matrix equality imposes its value at every ordered vertex pair.",
+      "scope_and_credit": "These conventions unpack the complete-graph notation and BC=J−I in the original question. The matrix size in the later formal proof is chosen as a witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity automorphism handles every equal pair. An empty or singleton graph cannot supply an ordered pair witnessing failure.",
+      "clause": "two-nontransitive-factors",
+      "conclusion": "The conjunction requires two failures of vertex transitivity, with a potentially different pair of vertices witnessing failure in each graph.",
+      "definitions": "H ≃g H and K ≃g K are graph automorphisms of the respective factor. The function equation e i = j expresses the ordered vertex mapping.",
+      "dependencies": "Graph isomorphisms are supplied by Mathlib. The later proof uses automorphism invariance of diagonal entries of adjacency-matrix powers.",
+      "hypotheses": "Both failures of vertex transitivity concern the factors of the same matrix product on the shared carrier.",
+      "nonvacuity": "The pinned theorem establishes both negations on Fin 17, using the vertex pairs 0 and 1 in the first factor and 0 and 2 in the second.",
+      "quantifiers": "Each factor separately has the negation of a universal statement over both vertices with an existential graph automorphism for each ordered pair.",
+      "scope_and_credit": "The original authors explicitly request two non-transitive factors. TrureTuring supplies a formal construction witnessing the two separate failures.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8d41935baf950405bb27e7a0fe9993af2c474405d0e9cb941674407293e66b7",
+  "repository": "lean4human/L4H-20261210-190938-B256-NontransitiveAdjacencyFactors",
+  "reviewer_operation": "site-review--cW1Y-bhVHJ8glRJNeWmAOdcqy4I_jhIv3ZheKFPHbU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5 item 2 supplies the complete existential request. Section 1 supplies the shared labelled finite carrier and ordinary adjacency-matrix product, and section 2 supplies the simplicity and no-isolated-vertex convention. The audit accounts for both graphs, both adjacency matrices, the common order, the value J−I, and the two separate failures of vertex transitivity. An empty or singleton graph is vertex-transitive. At larger orders, an isolated vertex in the first graph makes a zero product row and one in the second makes a zero product column, both impossible for J−I. Decidable adjacency is available for the finite witnesses. The immediately preceding order criterion concerns unrestricted factorability and the question asks for an example with both failures. Section 5 item 1 and the introduction pose separate classification questions. The fixed upstream order-17 theorem specializes the existential witness and establishes all three conjuncts.",
+  "source_digest": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685",
+  "target_id": "proposition"
+}
