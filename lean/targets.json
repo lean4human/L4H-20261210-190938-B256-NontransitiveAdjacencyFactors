@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190938-B256-NontransitiveAdjacencyFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find two simple undirected graphs $H$ and $K$ on the same finite vertex set, each non-vertex-transitive, whose adjacency matrices $B=A(H)$ and $C=A(K)$ satisfy $BC=J-I$.",
+          "title": "Non-vertex-transitive adjacency factors of a complete graph",
+          "value": "The existence question asks whether an adjacency-matrix factorization of a complete graph can have two factors each with multiple vertex-automorphism orbits."
+        },
+        "zh": {
+          "statement": "在同一个有限顶点集上寻找两个无向简单图 $H$ 和 $K$，使它们各自均非顶点传递，且其邻接矩阵 $B=A(H)$ 和 $C=A(K)$ 满足 $BC=J-I$。",
+          "title": "完全图的两个非顶点传递邻接矩阵因子",
+          "value": "该题考察完全图的邻接矩阵能否分解成两个图的邻接矩阵，且这两个图各自的自同构群在顶点集上都有多个轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Saieed Akbari",
+          "Mohamad Parsa Elahimanesh",
+          "Bobby Miraftab"
+        ],
+        "locator": "§5, Further research, item 2 (HTML anchor S5.I1.i2). “We ask the following: find two non-transitive graphs $H$ and $K$ with adjacency matrices $B$ and $C$ respectively such that $BC=J-I$”",
+        "path": "README.md",
+        "prior_credit": "The pinned TrureTuring theorem D5.S3.Combinatorics.Graph.AdjacencyProduct.NontransitiveFactors.result supplies two four-regular factors on 17 vertices and verifies the product and the two failures of vertex transitivity. The fixed dossier links the question record #34958 and the witness record #34961.",
+        "revision": "c9dc2eb7c323d096df2d3ebd070dbbb501e31fb0",
+        "sha256": "f537ee2f75346d888977714cccbbce6100478a2093bdaa3a93fa557f8ae95685"
+      },
+      "state": "preparing",
+      "target_digest": "d1f11546d4418fd4af3c2b126810fa1c9d19735f3dfcefc063ebceaa6a638a62"
+    }
+  }
 }
